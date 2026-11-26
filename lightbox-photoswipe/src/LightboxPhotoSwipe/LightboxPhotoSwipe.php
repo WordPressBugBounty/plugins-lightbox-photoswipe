@@ -8,11 +8,11 @@ defined('ABSPATH') or die();
  */
 class LightboxPhotoSwipe
 {
-    const VERSION = '5.24.0';
+    const VERSION = '5.25.0';
     const SLUG = 'lightbox-photoswipe';
     const META_VERSION = '25';
     const CACHE_EXPIRE_IMG_DETAILS = 86400;
-    const DB_VERSION = 37;
+    const DB_VERSION = 38;
     const BASEPATH = WP_PLUGIN_DIR.'/'.self::SLUG.'/';
     const SUPPORTED_FORMATS = ['jpg', 'jpeg', 'jpe', 'gif', 'png', 'bmp', 'tif', 'tiff', 'ico', 'webp', 'svg', 'avif'];
     const SUPPORTED_FORMATS_EXIF = ['jpg', 'jpeg', 'jpe', 'tif', 'tiff'];
@@ -804,9 +804,12 @@ class LightboxPhotoSwipe
         if (intval($dbVersion) < 36) {
             delete_option('lightbox_photoswipe_add_lazyloading');
         }
-        if (intval($dbVersion) < 37) {
+        if (intval($dbVersion) < 38) {
             // Clean up persistent transients
-            $wpdb->query('delete from wp_options where option_name like "_transient_lightbox-photoswipe-image-%" and autoload="on"');
+            $wpdb->query(sprintf(
+                'delete from %s where option_name like "_transient_lightbox-photoswipe-image-%%" and autoload="on"',
+                $wpdb->_real_escape($wpdb->options)
+            ));
         }
         if ((int)$dbVersion !== self::DB_VERSION) {
             $this->optionsManager->setOption('db_version', self::DB_VERSION, true);
