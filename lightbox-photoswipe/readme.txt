@@ -4,7 +4,7 @@ Contributors: awelzel
 Tags: lightbox, photoswipe, attachments, images, gallery
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 5.25.2
+Stable tag: 5.25.3
 Donate link: https://paypal.me/ArnoWelzel
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -149,6 +149,10 @@ The main repository for the source code can be found at [https://codeberg.org/as
 5. Desktop options in the backend
 
 == Changelog ==
+
+= 5.25.3 =
+
+* Revert changes from 5.25.2, since they introduced a new issue. If you need to workaround problems with WooCommerce, please add your own custom CSS for this.
 
 = 5.25.2 =
 
