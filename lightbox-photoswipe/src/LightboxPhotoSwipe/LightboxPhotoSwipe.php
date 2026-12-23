@@ -8,7 +8,7 @@ defined('ABSPATH') or die();
  */
 class LightboxPhotoSwipe
 {
-    const VERSION = '5.25.3';
+    const VERSION = '5.25.4';
     const SLUG = 'lightbox-photoswipe';
     const META_VERSION = '25';
     const CACHE_EXPIRE_IMG_DETAILS = 86400;
@@ -624,7 +624,7 @@ class LightboxPhotoSwipe
     public function filterOutput($content)
     {
         return preg_replace_callback(
-            '/(<a.[^>]*href=["\'])(.[^"^\']*?)(["\'])([^>]*)(>)/sU',
+            '/(<a [^>]*href=["\'])(.[^"^\']*?)(["\'])([^>]*)(>)/sU',
             [$this, 'callbackProperties'],
             $content
         );
