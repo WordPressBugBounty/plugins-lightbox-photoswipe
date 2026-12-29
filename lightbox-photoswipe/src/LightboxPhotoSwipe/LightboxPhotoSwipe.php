@@ -8,7 +8,7 @@ defined('ABSPATH') or die();
  */
 class LightboxPhotoSwipe
 {
-    const VERSION = '5.25.4';
+    const VERSION = '5.25.5';
     const SLUG = 'lightbox-photoswipe';
     const META_VERSION = '25';
     const CACHE_EXPIRE_IMG_DETAILS = 86400;
@@ -67,7 +67,7 @@ class LightboxPhotoSwipe
             add_filter('the_content', [$this, 'filterOutput']);
             if ($this->optionsManager->getOption('separate_galleries')) {
                 remove_shortcode('gallery');
-                add_shortcode('gallery', [$this, 'shortcodeGallery'], 10, 1);
+                add_shortcode('gallery', [$this, 'shortcodeGallery']);
                 add_filter('render_block', [$this, 'gutenbergBlock'], 10, 2);
             }
         }
@@ -153,7 +153,7 @@ class LightboxPhotoSwipe
             wp_enqueue_style(
                 'lbwps-styles-photoswipe5-local',
                 sprintf('%sassets/ps5/lib/photoswipe-local.css', $this->getPluginUrl()),
-                false,
+                [],
                 self::VERSION
             );
             wp_enqueue_style(
@@ -162,7 +162,7 @@ class LightboxPhotoSwipe
                     '%sassets/ps5/dynamic-caption/photoswipe-dynamic-caption-plugin.css',
                     $this->getPluginUrl()
                 ),
-                false,
+                [],
                 self::VERSION
             );
         } else {
@@ -175,7 +175,7 @@ class LightboxPhotoSwipe
             wp_enqueue_style(
                 'lbwps-styles-photoswipe5-main',
                 sprintf('%sassets/ps5/styles/main.css', $this->getPluginUrl()),
-                false,
+                [],
                 self::VERSION
             );
         }

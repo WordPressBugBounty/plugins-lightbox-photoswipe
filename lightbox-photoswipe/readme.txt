@@ -4,7 +4,7 @@ Contributors: awelzel
 Tags: lightbox, photoswipe, attachments, images, gallery
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 5.25.4
+Stable tag: 5.25.5
 Donate link: https://paypal.me/ArnoWelzel
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -150,6 +150,10 @@ The main repository for the source code can be found at [https://codeberg.org/as
 
 == Changelog ==
 
+= 5.25.5 =
+
+* Updated DOMPurify to version 3.5.2.
+
 = 5.25.4 =
 
 * Fixed a vulnerability which allowed to inject frontend code using specially crafted comments.
@@ -200,9 +204,5 @@ The main repository for the source code can be found at [https://codeberg.org/as
 = 5.18.0 =
 
 * Fixed vulnerability which allowed frontend code injection using image attributes (thanks to Nguyen Huy Tien for reporting this).
-
-= 5.17.0 =
-
-* Add check for missing image size and correct version info.
 
 (for older changes please see the changelog in the source repository)

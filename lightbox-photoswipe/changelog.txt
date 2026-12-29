@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 5.17.0 =
+
+* Add check for missing image size and correct version info.
+
 = 5.25.3 =
 
 * Revert changes from 5.25.2, since they introduced a new issue. If you need to workaround problems with WooCommerce, please add your own custom CSS for this.
